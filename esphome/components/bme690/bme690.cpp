@@ -268,10 +268,9 @@ bool BME690Component::configure_bsec_() {
   }
   this->log_bsec_version_();
 
-  bsec_rslt =
-      bsec_set_configuration(this->bsec_instance_.data(), this->get_bsec_configuration_(),
-                             this->get_bsec_configuration_length_(), this->bsec_work_buffer_.data(),
-                             this->bsec_work_buffer_.size());
+  bsec_rslt = bsec_set_configuration(this->bsec_instance_.data(), this->get_bsec_configuration_(),
+                                     this->get_bsec_configuration_length_(), this->bsec_work_buffer_.data(),
+                                     this->bsec_work_buffer_.size());
   if (!this->check_bsec_status_("bsec_set_configuration", bsec_rslt)) {
     return false;
   }
