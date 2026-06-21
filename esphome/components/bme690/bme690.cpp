@@ -301,7 +301,19 @@ bool BME690Component::configure_bsec_() {
   add_request(BSEC_OUTPUT_SENSOR_HEAT_COMPENSATED_TEMPERATURE);
   add_request(BSEC_OUTPUT_SENSOR_HEAT_COMPENSATED_HUMIDITY);
   add_request(BSEC_OUTPUT_CO2_EQUIVALENT);
-  add_request(BSEC_OUTPUT_BREATH_VOC_EQUIVALENT);
+  // BSEC 3.3.0.0 disabled BREATH_VOC_EQUIVALENT for the BME690 and added TVOC_EQUIVALENT
+  // (LP only). Requesting the now-disabled BREATH_VOC makes bsec_update_subscription drop the
+  // entire IAQ family, leaving only the 4 raw feeds. Branch the request on the library version.
+  bsec_version_t bsec_ver{};
+  bsec_get_version(this->bsec_instance_.data(), &bsec_ver);
+  const bool bsec_is_33_or_newer = bsec_ver.major > 3 || (bsec_ver.major == 3 && bsec_ver.minor >= 3);
+  if (bsec_is_33_or_newer) {
+    if (sample_rate == BSEC_SAMPLE_RATE_LP) {
+      add_request(BSEC_OUTPUT_TVOC_EQUIVALENT);
+    }
+  } else {
+    add_request(BSEC_OUTPUT_BREATH_VOC_EQUIVALENT);
+  }
   add_request(BSEC_OUTPUT_GAS_PERCENTAGE);
   add_request(BSEC_OUTPUT_STABILIZATION_STATUS);
   add_request(BSEC_OUTPUT_RUN_IN_STATUS);
