@@ -49,6 +49,7 @@ class BME690Component : public PollingComponent, public i2c::I2CDevice {
   void set_static_iaq_sensor(sensor::Sensor *sensor) { static_iaq_sensor = sensor; }
   void set_co2_equivalent_sensor(sensor::Sensor *sensor) { co2_equivalent_sensor = sensor; }
   void set_breath_voc_equivalent_sensor(sensor::Sensor *sensor) { breath_voc_equivalent_sensor = sensor; }
+  void set_tvoc_equivalent_sensor(sensor::Sensor *sensor) { tvoc_equivalent_sensor = sensor; }
   void set_gas_percentage_sensor(sensor::Sensor *sensor) { gas_percentage_sensor = sensor; }
   void set_comp_temperature_sensor(sensor::Sensor *sensor) { comp_temperature_sensor = sensor; }
   void set_comp_humidity_sensor(sensor::Sensor *sensor) { comp_humidity_sensor = sensor; }
@@ -73,6 +74,7 @@ class BME690Component : public PollingComponent, public i2c::I2CDevice {
   sensor::Sensor *static_iaq_sensor{nullptr};
   sensor::Sensor *co2_equivalent_sensor{nullptr};
   sensor::Sensor *breath_voc_equivalent_sensor{nullptr};
+  sensor::Sensor *tvoc_equivalent_sensor{nullptr};
   sensor::Sensor *gas_percentage_sensor{nullptr};
   sensor::Sensor *comp_temperature_sensor{nullptr};
   sensor::Sensor *comp_humidity_sensor{nullptr};
